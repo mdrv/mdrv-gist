@@ -22,7 +22,7 @@ const hljsLightCss = readFileSync(
 	'utf8',
 )
 
-/** GitHub-dark token palette for highlight.js — light comes from the stock theme. */
+/** GitHub-dark token palette for highlight.js; light comes from the stock theme. */
 const HLJS_DARK = `
 .hljs{color:#e6edf3}
 .hljs-comment,.hljs-quote{color:#8b949e}
@@ -140,7 +140,7 @@ export function buildPage(
 	const theme = opts.theme ?? 'auto'
 	const badge = result.brokenLinks === 0
 		? `<span class="badge ok" title="Every anchor used by a link exists on this page">✓ ${result.totalLinks} link ok</span>`
-		: `<span class="badge bad" title="Some anchors are missing — run: mdrv-gist check ${
+		: `<span class="badge bad" title="Some anchors are missing; run: mdrv-gist check ${
 			escapeHtml(opts.dir)
 		}">⚠ ${result.brokenLinks}/${result.totalLinks} link broken</span>`
 	const jumpOptions = result.files

@@ -1,6 +1,6 @@
 // crustjs 0.8: flag names come from the record key in `.flags({ port: portFlag })`,
 // so these defs carry only short/type/description/default.
-// `as const` keeps short/type literals — required for the command builder to
+// `as const` keeps short/type literals; required for the command builder to
 // infer flag value types.
 export const portFlag = {
 	short: 'p',

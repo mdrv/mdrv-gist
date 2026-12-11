@@ -7,7 +7,7 @@ export interface LoggingOptions {
 }
 
 /**
- * Configure LogTape: every log line goes to stderr, never stdout —
+ * Configure LogTape: every log line goes to stderr, never stdout;
  * the check report and the published gist URL stay clean on stdout.
  */
 export async function configureLogging(opts: LoggingOptions = {}): Promise<void> {

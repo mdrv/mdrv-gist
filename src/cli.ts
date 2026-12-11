@@ -29,7 +29,7 @@ async function loadFolder(
 	try {
 		result = renderFolder(dir)
 	} catch (err) {
-		stderr(`mdrv-gist: cannot read ${dir} — ${err instanceof Error ? err.message : String(err)}`)
+		stderr(`mdrv-gist: cannot read ${dir}: ${err instanceof Error ? err.message : String(err)}`)
 		exit(1)
 		return null
 	}
@@ -61,13 +61,13 @@ const checkCommand = defineCommand(
 				for (const file of result.files) {
 					const broken = file.links.filter((l) => !l.ok)
 					if (broken.length === 0) {
-						stdout(`  ✓ ${file.name} — ${file.links.length}/${file.links.length} link(s) ok`)
+						stdout(`  ✓ ${file.name}: ${file.links.length}/${file.links.length} link(s) ok`)
 						continue
 					}
-					stdout(`  ✗ ${file.name} — ${broken.length} broken:`)
+					stdout(`  ✗ ${file.name}: ${broken.length} broken:`)
 					for (const link of broken) {
 						const hint = link.kind === 'relative'
-							? 'bare relative links cannot resolve on a gist page — use #file-<name-with-dots-as-dashes>'
+							? 'bare relative links cannot resolve on a gist page; use #file-<name-with-dots-as-dashes>'
 							: link.suggestion
 							? `anchor not found (did you mean #${link.suggestion}?)`
 							: 'anchor not found'
@@ -86,7 +86,7 @@ const checkCommand = defineCommand(
 const publishCommand = defineCommand(
 	'publish',
 	{
-		description: 'Create a GitHub gist from the folder via gh (secret by default) — one clean revision',
+		description: 'Create a GitHub gist from the folder via gh (secret by default), one clean revision',
 	},
 	(cmd) =>
 		cmd
@@ -101,7 +101,7 @@ const publishCommand = defineCommand(
 				if (!loaded) return
 				const gh = Bun.which('gh')
 				if (!gh) {
-					stderr('mdrv-gist: gh CLI not found on PATH — install https://cli.github.com first')
+					stderr('mdrv-gist: gh CLI not found on PATH; install https://cli.github.com first')
 					exitCode(1)
 					return
 				}
@@ -143,7 +143,7 @@ const publishCommand = defineCommand(
 )
 
 const app = new Crust('mdrv-gist', {
-	description: 'Preview a folder of Markdown files as a GitHub Gist page — locally, offline, before uploading.',
+	description: 'Preview a folder of Markdown files as a GitHub Gist page, locally and offline, before uploading.',
 	version: packageJson.version,
 })
 	.args({

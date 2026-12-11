@@ -29,7 +29,7 @@ export async function servePreview(opts: ServeOptions): Promise<{ url: string }>
 		if (fileName && !fileName.toLowerCase().endsWith('.md')) return
 		if (timer) clearTimeout(timer)
 		timer = setTimeout(() => {
-			log.info('markdown change detected — reloading {clients} client(s)', {
+			log.info('markdown change detected, reloading {clients} client(s)', {
 				clients: clients.size,
 			})
 			for (const client of clients) {
