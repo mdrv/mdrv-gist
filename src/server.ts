@@ -99,7 +99,7 @@ export async function servePreview(opts: ServeOptions): Promise<{ url: string }>
 	const url = `http://localhost:${server.port}`
 	const initial = renderFolder(opts.dir)
 	log.info(
-		'previewing {dir}: {files} file(s), {links} link(s), {broken} broken — live at {url}',
+		'previewing {dir}: {files} file(s), {links} link(s), {broken} broken, live at {url}',
 		{
 			dir: opts.dir,
 			files: initial.files.length,
@@ -109,7 +109,7 @@ export async function servePreview(opts: ServeOptions): Promise<{ url: string }>
 		},
 	)
 	if (initial.brokenLinks > 0) {
-		log.warn('{broken} broken anchor(s) — the top-bar badge is red; run "mdrv-gist check" for a per-link report', {
+		log.warn('{broken} broken anchor(s). The top-bar badge is red; run "mdrv-gist check" for a per-link report', {
 			broken: initial.brokenLinks,
 		})
 	}
@@ -118,7 +118,7 @@ export async function servePreview(opts: ServeOptions): Promise<{ url: string }>
 		if (opener) {
 			void Bun.spawn({ cmd: [...opener, url], stdout: 'ignore', stderr: 'ignore' }).exited
 		} else {
-			log.warn('no known browser opener on {platform} — open {url} manually', {
+			log.warn('no known browser opener on {platform}; open {url} manually', {
 				platform: process.platform,
 				url,
 			})
