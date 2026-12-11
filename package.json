@@ -1,0 +1,29 @@
+{
+	"name": "mdrv-gist",
+	"version": "0.1.0",
+	"description": "Preview a folder of Markdown files as a GitHub Gist page — locally, offline, before uploading. Includes gist-style anchor slugs and hash-link checking.",
+	"license": "MIT",
+	"author": "mdrv",
+	"type": "module",
+	"bin": {
+		"mdrv-gist": "./src/cli.ts"
+	},
+	"scripts": {
+		"dev": "bun run src/cli.ts",
+		"check": "bun run src/cli.ts --check",
+		"test": "bun test"
+	},
+	"dependencies": {
+		"@crustjs/core": "^0.8.0",
+		"@crustjs/extensions": "^0.8.0",
+		"@logtape/logtape": "^2.4.3",
+		"@logtape/pretty": "^2.4.3",
+		"github-markdown-css": "^5.9.0",
+		"github-slugger": "^2.0.0",
+		"highlight.js": "^11.12.0",
+		"marked": "^18.4.1"
+	},
+	"devDependencies": {
+		"@types/bun": "^1.4.5"
+	}
+}

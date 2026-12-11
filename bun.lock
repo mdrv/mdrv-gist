@@ -1,0 +1,55 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "mdrv-gist",
+      "dependencies": {
+        "@crustjs/core": "^0.8.0",
+        "@crustjs/extensions": "^0.8.0",
+        "@logtape/logtape": "^2.4.3",
+        "@logtape/pretty": "^2.4.3",
+        "github-markdown-css": "^5.9.0",
+        "github-slugger": "^2.0.0",
+        "highlight.js": "^11.12.0",
+        "marked": "^18.4.1",
+      },
+      "devDependencies": {
+        "@types/bun": "^1.4.5",
+      },
+    },
+  },
+  "packages": {
+    "@crustjs/core": ["@crustjs/core@0.8.0", "", { "dependencies": { "@crustjs/utils": "^0.5.0" }, "peerDependencies": { "typescript": ">=5.9.0" }, "optionalPeers": ["typescript"] }, "sha512-7j0VLoSEdGbdMfDgUezKs64kh+ifxt8KZnpuOHRXEHf/ceanorX2CzZEWnmru4rOZk2UT8oXU/agB5X4T6BHtQ=="],
+
+    "@crustjs/extensions": ["@crustjs/extensions@0.8.0", "", { "dependencies": { "@crustjs/prompts": "^0.5.0", "@crustjs/store": "^0.7.0", "@crustjs/style": "^0.6.0", "@crustjs/utils": "^0.5.0" }, "peerDependencies": { "@crustjs/core": "^0.8.0", "typescript": ">=5.9.0" }, "optionalPeers": ["typescript"] }, "sha512-8mCE/Aca+3VhVnASQWB8Exh6Pw8VK2xZxx7eLKsrlL/204KQCq5TexMqpKIF8CTTdDhtANOVTNTEb7kyKf6puw=="],
+
+    "@crustjs/prompts": ["@crustjs/prompts@0.5.0", "", { "dependencies": { "@crustjs/style": "^0.6.0", "@crustjs/utils": "^0.5.0" }, "peerDependencies": { "typescript": ">=5.9.0" }, "optionalPeers": ["typescript"] }, "sha512-ZfqbL4mHUnAP1gkh9/ezjehnFMZWKBTQreXS5A8ptYxPMamyyONy4fLjrxr6hIvtvUmtCPYs9ElJi/yxznq+BA=="],
+
+    "@crustjs/store": ["@crustjs/store@0.7.0", "", { "dependencies": { "@crustjs/utils": "^0.5.0" }, "peerDependencies": { "typescript": ">=5.9.0" }, "optionalPeers": ["typescript"] }, "sha512-ARDbrReQzMeeTlr5wblJxIcd4+cZHEob4FjCsLsWK0zl3w9+6du9ld4nQ28M04yOiOlREUidQK9gfrWa0jVl7A=="],
+
+    "@crustjs/style": ["@crustjs/style@0.6.0", "", { "peerDependencies": { "typescript": ">=5.9.0" }, "optionalPeers": ["typescript"] }, "sha512-pFAnjw0qlLURgNIwn+WyZzUMcqReEVdj++f7qclqjrh6KYG3EwB0m3l6dO8d0MQmypioP1XZ42/vP9ej3yEYfg=="],
+
+    "@crustjs/utils": ["@crustjs/utils@0.5.0", "", {}, "sha512-M6z1V1q5WfblyYYt7xd8ad2335KuS2XrQBaVylgGTeRg5mPITFzrcss5zlWsTyjHcg1izm4kmfQ5Zl8HOrHAMw=="],
+
+    "@logtape/logtape": ["@logtape/logtape@2.4.3", "", {}, "sha512-EkXZ9QjKT3yTeA3HN3eCNlMJ0heTx3+WIC1RUAH68qvkqIZRwIbRSBzM7vBXSjtf4qSON9h0j9X1gvQeIywr+w=="],
+
+    "@logtape/pretty": ["@logtape/pretty@2.4.3", "", { "peerDependencies": { "@logtape/logtape": "^2.4.3" } }, "sha512-szeQDQc2ozhnOhs/I1RN5DG7jW2fd0upHP/ewIbYO6Gy/nQMba1Ull2KMSdurQmoGWeWQTbXgc7hSfHCi9jYXQ=="],
+
+    "@types/bun": ["@types/bun@1.4.5", "", { "dependencies": { "bun-types": "1.4.5" } }, "sha512-DpgwNI9z0L1S0gtb45QLCWgwCUcMLnsHYMJHQvpNj7erGiCGBvpggltAIeARrtobNMKMuy0UP7i56tKKgwFs/Q=="],
+
+    "@types/node": ["@types/node@26.6.12", "", { "dependencies": { "undici-types": "~8.9.0" } }, "sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg=="],
+
+    "bun-types": ["bun-types@1.4.5", "", { "dependencies": { "@types/node": "*", "undici-types": "*" } }, "sha512-ECHn+9dhL3wv0G6u0+7dQvrnaimXiRDxxerYBmhTaLyJEEuvTPWk2Fye3XIf5Y++JIIiHKfQw4Z7V5D8KuiXbg=="],
+
+    "github-markdown-css": ["github-markdown-css@5.9.0", "", {}, "sha512-tmT5sY+zvg2302XLYEfH2mtkViIM1SWf2nvYoF5N1ZsO0V6B2qZTiw3GOzw4vpjLygK/KG35qRlPFweHqfzz5w=="],
+
+    "github-slugger": ["github-slugger@2.0.0", "", {}, "sha512-IaOQ9puYtjrkq7Y0Ygl9KDZnrf/aiUJYUpVf89y8kyaxbRG7Y1SrX/jaumrv81vc61+kiMempujsM3Yw7w5qcw=="],
+
+    "highlight.js": ["highlight.js@11.12.0", "", {}, "sha512-nbfWpyRMcMrPMmDwJB+dhX/eiaPKtc2RB+0QZskqJ3WjRA/FDS0e9hZrx8EC/lbEv8gXy98FcDbNa/dspAaJMg=="],
+
+    "marked": ["marked@18.4.1", "", { "bin": { "marked": "bin/marked.js" } }, "sha512-t0LCLuEv9HH38OZDnLhwUQZ/bwCeg0tK8eY3ssZHKEtiYW0nS5CKWqwETSt/pP6OC46Zwa26S1m5bwbjKTJgPA=="],
+
+    "undici-types": ["undici-types@8.9.0", "", {}, "sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg=="],
+  }
+}
