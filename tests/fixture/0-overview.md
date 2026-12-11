@@ -4,6 +4,7 @@
 | ------ | -------------------------- |
 | 1      | [📝](#file-bagian-satu-md) |
 | 2      | [📝](#file-bagian-dua-md)  |
+| sol    | [⌨️](#file-sol-cpp)        |
 
 Link luar juga lolos audit: [contoh](https://example.com).
 

@@ -107,28 +107,58 @@ function closestAnchor(target: string, pool: Set<string>): string | undefined {
 	return bestDist <= 6 ? best : undefined
 }
 
-export function listMarkdownFiles(dir: string): string[] {
-	return readdirSync(dir)
-		.filter((n) => n.toLowerCase().endsWith('.md'))
-		.sort()
+/** highlight.js language for a file extension, for non-markdown gist files. */
+const EXT_LANG: Record<string, string> = {
+	c: 'c',
+	cc: 'cpp',
+	cpp: 'cpp',
+	css: 'css',
+	cxx: 'cpp',
+	go: 'go',
+	h: 'cpp',
+	hpp: 'cpp',
+	java: 'java',
+	js: 'javascript',
+	json: 'json',
+	mjs: 'javascript',
+	py: 'python',
+	rs: 'rust',
+	rb: 'ruby',
+	sh: 'bash',
+	ts: 'typescript',
+}
+
+function extLanguage(name: string): string {
+	const ext = name.split('.').pop()?.toLowerCase() ?? ''
+	return EXT_LANG[ext] ?? 'plaintext'
 }
 
 /**
- * Render every `.md` file in `dir` the way a gist page would (all files,
- * sorted by name) and audit every link found in the rendered HTML.
+ * Render every file in `dir` the way a gist page would (all files, sorted by
+ * name): `.md` files as markdown, everything else as a highlighted code block.
+ * Audit every link found in the rendered HTML.
  */
 export function renderFolder(dir: string): RenderResult {
-	const names = listMarkdownFiles(dir)
+	const names = readdirSync(dir, { withFileTypes: true })
+		.filter((e) => e.isFile() && !e.name.startsWith('.'))
+		.map((e) => e.name)
+		.sort()
 	const files: RenderedFile[] = []
 	const knownAnchors = new Set<string>(['readme'])
 
 	for (const name of names) {
 		const raw = readFileSync(join(dir, name), 'utf8')
-		const slugger = new GithubSlugger()
-		const headingIds: string[] = []
-		const html = makeMarked(slugger, headingIds).parse(raw, { async: false }) as string
 		const slug = fileSlug(name)
 		knownAnchors.add(slug)
+		const slugger = new GithubSlugger()
+		const headingIds: string[] = []
+		let html: string
+		if (name.toLowerCase().endsWith('.md')) {
+			html = makeMarked(slugger, headingIds).parse(raw, { async: false }) as string
+		} else {
+			const lang = extLanguage(name)
+			html = `<pre><code class="hljs language-${lang}">${highlightCode(raw, lang)}</code></pre>`
+		}
 		for (const id of headingIds) knownAnchors.add(id)
 		files.push({ name, slug, lines: raw.split('\n').length, html, headingIds, links: [] })
 	}

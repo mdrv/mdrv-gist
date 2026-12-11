@@ -13,11 +13,17 @@ const fixture = join(import.meta.dir, 'fixture')
 const result = renderFolder(fixture)
 
 test('renders files in sorted (gist) order', () => {
-	expect(result.files.map((f) => f.name)).toEqual(['0-overview.md', 'bagian-satu.md'])
+	expect(result.files.map((f) => f.name)).toEqual(['0-overview.md', 'bagian-satu.md', 'sol.cpp'])
 })
 
-test('audits every link: 6 total, 2 broken', () => {
-	expect(result.totalLinks).toBe(6)
+test('non-markdown files get gist file anchors too', () => {
+	expect(result.files[2].slug).toBe('file-sol-cpp')
+	expect(result.files[2].headingIds).toEqual([])
+	expect(result.files[0].links.find((l) => l.href === '#file-sol-cpp')?.ok).toBe(true)
+})
+
+test('audits every link: 7 total, 2 broken', () => {
+	expect(result.totalLinks).toBe(7)
 	expect(result.brokenLinks).toBe(2)
 })
 
